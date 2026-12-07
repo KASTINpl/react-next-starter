@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("checks and shares a pair", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/desk");
     await page.getByLabel("Text color").fill("000");
     await page.getByLabel("Background color").fill("#fff");
     await page.getByRole("button", { name: "Check contrast" }).click();
@@ -29,7 +29,7 @@ test("recovers from an invalid shared link", async ({ page }) => {
 test("supports keyboard navigation and accessible defaults", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/desk");
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("link", { name: "Skip to content" }),
@@ -57,4 +57,15 @@ test("returns a real 404 with a way home", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Contrast desk.",
   );
+});
+test("opens a sample from the project guide", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "React Next Starter.",
+  );
+  await page.getByRole("link", { name: "Run it locally" }).click();
+  await expect(page).toHaveURL(/#setup$/);
+  await page.getByRole("link", { name: "Plum & clay" }).click();
+  await expect(page).toHaveURL(/\/desk\?/);
+  await expect(page.getByLabel("Text color")).toHaveValue("#512942");
 });

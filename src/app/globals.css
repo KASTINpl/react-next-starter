@@ -331,3 +331,20 @@ footer {
     min-height: 4rem;
   }
 }
+.mast nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1rem;
+  font-size: 0.875rem;
+}
+@media (max-width: 32rem) {
+  .mast {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 0.3rem;
+  }
+  .mast nav {
+    gap: 1.5rem;
+  }
+}

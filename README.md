@@ -2,6 +2,8 @@
 
 A Next.js starter built around **Contrast desk**, a working color tool. Enter two hex colors to check the WCAG 2.2 contrast ratio for normal and large text. Copy the URL to share the pair. The form, presets and browser history work with JavaScript disabled.
 
+[Open the project guide](https://react-next-starter.vercel.app/) for setup instructions and ideas for your first change, or [try Contrast desk](https://react-next-starter.vercel.app/desk).
+
 ![Contrast desk with a dark green and citron specimen and four passing contrast checks](docs/contrast-desk.png)
 
 ## Run it
@@ -13,12 +15,12 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Try [a pair that fails AA for normal text](http://localhost:3000/?ink=777&paper=fff). Change the text to `#767676` and check again to see the result cross the 4.5 threshold. The app uses local fonts and needs no accounts, keys or database.
+Open [localhost:3000](http://localhost:3000). Try [a pair that fails AA for normal text](http://localhost:3000/desk?ink=777&paper=fff). Change the text to `#767676` and check again to see the result cross the 4.5 threshold. The app uses local fonts and needs no accounts, keys or database.
 
 ## Inside the example
 
 - [Color math](src/lib/contrast.ts) validates opaque sRGB hex values, expands shorthand and computes relative luminance. The report checks the original ratio against each threshold. It truncates the display to two decimal places. [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [enhanced contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html)
-- [The page](src/app/page.tsx) reads a GET form through App Router search parameters. Invalid or repeated parameters show a recovery path. The URL holds all application state. The first render includes the tool and the results.
+- [The checker page](src/app/desk/page.tsx) reads a GET form through App Router search parameters. Invalid or repeated parameters show a recovery path. The URL holds all application state. The first render includes the tool and the results.
 - [The report](src/components/contrast-report.tsx) is a plain React component. Its Storybook stories cover maximum contrast, identical colors and a ratio just below AA. Run `npm run storybook` and open [localhost:6006](http://localhost:6006).
 - [Browser tests](e2e/desk.spec.ts) exercise the production build on desktop and mobile layouts, including keyboard navigation, automated accessibility checks, invalid links and the 404 page.
 
@@ -34,6 +36,12 @@ Open [localhost:3000](http://localhost:3000). Try [a pair that fails AA for norm
 | `npm run test:e2e`        | Playwright starts the production build on port 4173 |
 
 Run `npx playwright install chromium` before the first browser test, or `npx playwright install --with-deps chromium` on Linux. Build the app before running E2E. GitHub Actions runs all checks on pull requests and pushes to main.
+
+### Version choices and test scope
+
+The Node type definitions follow the oldest supported runtime, Node 24. React DOM and its types use the same major version as React. Storybook uses the Vite adapter and typed component stories. Vite also runs the unit tests. Next.js builds the application with Turbopack.
+
+Playwright runs the production build in Chromium at desktop and mobile viewport sizes. The suite covers keyboard navigation and a JavaScript-disabled form. The axe checks cover machine-testable rules. For changes to focus, colors or layout, also review the interface by hand. [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing)
 
 ## Make it yours
 

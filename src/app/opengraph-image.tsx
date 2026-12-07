@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
-export const alt = "Contrast desk. A WCAG text contrast checker.";
+export const alt = "React Next Starter with the Contrast desk example.";
 export const contentType = "image/png";
 export default function Image() {
   return new ImageResponse(
@@ -16,7 +16,7 @@ export default function Image() {
         fontSize: 126,
       }}
     >
-      Contrast desk.
+      React Next Starter
     </div>,
     size,
   );

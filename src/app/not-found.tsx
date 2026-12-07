@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <main id="main" className="intro">
       <h1>Page not found.</h1>
-      <a href="/">Return to the desk</a>
+      <a href="/desk">Return to the desk</a>
     </main>
   );
 }

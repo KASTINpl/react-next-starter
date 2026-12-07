@@ -1,135 +1,146 @@
 import type { Metadata } from "next";
-import { ContrastReport } from "../components/contrast-report";
-import { contrastRatio, pairUrl, parseHex, presets } from "../lib/contrast";
+import Link from "next/link";
+import { pairUrl, presets } from "../lib/contrast";
+import "./guide.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-const applicationSchema = JSON.stringify({
+const repository = "https://github.com/KASTINpl/react-next-starter";
+const source = `${repository}/blob/main/`;
+const features = [
+  [
+    "App Router and TypeScript",
+    "Follow a color pair from a plain GET form to a server-rendered result. The URL keeps it shareable, even with JavaScript off.",
+    "Read the checker page",
+    "src/app/desk/page.tsx",
+  ],
+  [
+    "A component you can test",
+    "Open the contrast report in Storybook. Its three stories show a perfect score, identical colors and a ratio just below the AA threshold.",
+    "Explore the stories",
+    "src/components/contrast-report.stories.tsx",
+  ],
+  [
+    "Checks before release",
+    "Vitest checks the color math. Playwright checks the form, keyboard navigation and recovery from invalid links. Biome, types and both builds run in CI.",
+    "See the workflow",
+    ".github/workflows/main.yml",
+  ],
+  [
+    "Prompts and frontend skills",
+    "Give a coding agent a small change with a clear result. The repo includes project instructions, sample prompts, Impeccable and UI UX Pro Max.",
+    "Try a prompt",
+    "docs/prompts.md",
+  ],
+] as const;
+const schema = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "Contrast desk",
-  applicationCategory: "DesignApplication",
-  operatingSystem: "Web browser",
-  description: "WCAG 2.2 contrast checks for pairs of opaque sRGB colors.",
-  isAccessibleForFree: true,
+  "@type": "SoftwareSourceCode",
+  name: "React Next Starter",
+  codeRepository: repository,
+  programmingLanguage: "TypeScript",
+  runtimePlatform: "Node.js",
 });
 
-type Query = Record<string, string | string[] | undefined>;
-
-export default async function Desk({
-  searchParams,
-}: {
-  searchParams: Promise<Query>;
-}) {
-  const query = await searchParams;
-  const ink = parseHex(query.ink ?? presets[0].ink);
-  const paper = parseHex(query.paper ?? presets[0].paper);
-  const valid = ink !== null && paper !== null;
+export default function ProjectGuide() {
   return (
-    <main id="main">
-      <script type="application/ld+json">{applicationSchema}</script>
-      <header className="intro">
-        <h1>
-          Contrast desk<span>.</span>
-        </h1>
-        <p>
-          Test two colors for readable text. Share a pair by copying its URL.
-        </p>
-      </header>
-      <div className="workbench">
-        <section className="editor" aria-labelledby="pair-title">
-          <h2 id="pair-title">Color pair</h2>
-          <form action="/" method="get">
-            {(
-              [
-                { name: "ink", label: "Text color", color: ink },
-                { name: "paper", label: "Background color", color: paper },
-              ] as const
-            ).map(({ name, label, color }) => (
-              <label key={name}>
-                {label}
-                <span className="field">
-                  <i
-                    aria-hidden="true"
-                    style={{ backgroundColor: color ?? "transparent" }}
-                  />
-                  <input
-                    name={name}
-                    defaultValue={
-                      color ??
-                      (typeof query[name] === "string" ? query[name] : "")
-                    }
-                    autoComplete="off"
-                    spellCheck={false}
-                    required
-                    pattern="#?([a-fA-F0-9]{3}|[a-fA-F0-9]{6})"
-                    maxLength={7}
-                    title="Use 3 or 6 hex digits, with an optional #."
-                    aria-invalid={color === null || undefined}
-                    aria-describedby={valid ? "hex-hint" : "pair-error"}
-                  />
-                </span>
-              </label>
-            ))}
-            <p id="hex-hint">Use a hex color, such as #24362E.</p>
-            {!valid && (
-              <p id="pair-error" role="alert">
-                This pair has an invalid color. Enter one hex value per field or
-                choose a preset below.
-              </p>
-            )}
-            <button type="submit">
-              Check contrast <span aria-hidden="true">↗</span>
-            </button>
-          </form>
-          <h3>Try a pair</h3>
-          <ul className="presets">
-            {presets.map((preset) => (
-              <li key={preset.name}>
-                <a
-                  href={pairUrl(preset.ink, preset.paper)}
-                  aria-current={
-                    ink === preset.ink && paper === preset.paper
-                      ? "true"
-                      : undefined
-                  }
+    <main className="guide" id="main">
+      <script type="application/ld+json">{schema}</script>
+      <div className="guideHero">
+        <div>
+          <h1>
+            React Next <br />
+            Starter<span>.</span>
+          </h1>
+          <p className="guideLead">
+            A Next.js project you can take apart. Follow one feature from its
+            first input to a tested, shareable result.
+          </p>
+          <div className="guideActions">
+            <Link className="primaryLink" href="/desk">
+              Try Contrast desk <span aria-hidden="true">↗</span>
+            </Link>
+            <a href="#setup">Run it locally</a>
+          </div>
+        </div>
+        <section className="sampleSheet" aria-labelledby="sample-title">
+          <h2 id="sample-title">Inside the example</h2>
+          <p>Pick a pair to open its WCAG text contrast report.</p>
+          <div className="samples">
+            {presets.map(({ name, ink, paper }) => (
+              <a href={pairUrl(ink, paper)} key={name}>
+                <span
+                  className="swatchType"
+                  aria-hidden="true"
+                  style={{ color: ink, backgroundColor: paper }}
                 >
-                  <span className="chips" aria-hidden="true">
-                    <i style={{ background: preset.ink }} />
-                    <i style={{ background: preset.paper }} />
-                  </span>
-                  {preset.name}
-                </a>
-              </li>
+                  Aa
+                </span>
+                <span className="swatchName">
+                  {name} <span aria-hidden="true">↗</span>
+                </span>
+              </a>
             ))}
-          </ul>
+          </div>
         </section>
-        {valid ? (
-          <section
-            className="specimen"
-            aria-label="Type specimen"
-            style={{ color: ink, backgroundColor: paper }}
-          >
-            <div className="specimen-meta" aria-hidden="true">
-              <span>TYPE SPECIMEN</span>
-              <span>sRGB</span>
-            </div>
-            <div className="letters" aria-hidden="true">
-              Aa<span>.</span>
-            </div>
-            <div className="specimen-foot" aria-hidden="true">
-              <span>The quick brown fox jumps over the lazy dog.</span>
-              <span>0123456789</span>
-            </div>
-          </section>
-        ) : (
-          <section className="empty">
-            <h2>Preview unavailable</h2>
-            <p>Check the color pair to see the specimen.</p>
-          </section>
-        )}
       </div>
-      {valid && <ContrastReport ratio={contrastRatio(ink, paper)} />}
+      <section className="guideSection">
+        <h2>What’s inside</h2>
+        <div className="featureList">
+          {features.map(([heading, body, label, path]) => (
+            <article key={path}>
+              <h3>{heading}</h3>
+              <p>{body}</p>
+              <a href={source + path}>{label} ↗</a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="guideSection" id="setup">
+        <h2>Run it locally</h2>
+        <div className="setup">
+          <p>
+            With Node.js 24 and npm installed, run these commands in a terminal.
+          </p>
+          <pre>
+            <code>{`git clone https://github.com/KASTINpl/react-next-starter.git
+cd react-next-starter
+npm ci
+npm run dev`}</code>
+          </pre>
+          <p>
+            Open <code>http://localhost:3000</code> and choose Contrast desk.
+            Enter a text color and a background color, then select{" "}
+            <strong>Check contrast</strong>. Copy the page URL to share the
+            pair.
+          </p>
+          <p>
+            For the component catalog, run <code>npm run storybook</code> in a
+            second terminal and open <code>http://localhost:6006</code>.
+          </p>
+        </div>
+      </section>
+      <section className="guideSection">
+        <h2>Where to take it next</h2>
+        <div className="ideas">
+          <p>Pick a direction for your own fork.</p>
+          <ul>
+            <li>
+              <strong>Brand palette checker.</strong> Load a team’s design
+              tokens and flag text and background combinations that fall below
+              AA.
+            </li>
+            <li>
+              <strong>Component library.</strong> Extract the color field and
+              report into reusable components. Add stories for invalid inputs
+              and small screens.
+            </li>
+            <li>
+              <strong>Theme comparison.</strong> Put light and dark themes side
+              by side and keep both pairs in one shareable URL.
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
   );
 }

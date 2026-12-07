@@ -46,5 +46,5 @@ export const criteria = [
 ] as const;
 
 export function pairUrl(ink: string, paper: string) {
-  return `/?${new URLSearchParams({ ink, paper })}`;
+  return `/desk?${new URLSearchParams({ ink, paper })}`;
 }
