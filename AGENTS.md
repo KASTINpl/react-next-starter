@@ -2,6 +2,8 @@
 
 Read the feature and its tests before editing. The app lives in `src/app`, color math in `src/lib/contrast.ts`, and the display component in `src/components`. Node 26 and `npm ci` reproduce the CI setup.
 
+When updating the public guide or README, explain stack choices through working features. Keep job ads and hiring research out of those documents.
+
 For a Next.js API, search `node_modules/next/dist/docs/llms.txt` after installing dependencies. Open the matching local guide. Its version matches the lockfile.
 
 Keep the checker's GET form usable with JavaScript disabled. Parse URL input before it reaches CSS or the luminance function. Compare the full contrast ratio with the WCAG thresholds. Keep the displayed report readable even for an unreadable color pair.

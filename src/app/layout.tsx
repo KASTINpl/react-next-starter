@@ -8,6 +8,17 @@ import { currentTemplate } from "../lib/template-preference";
 import "./templates.css";
 import { siteUrl } from "../lib/site";
 
+const fonts = [
+  new URL(
+    "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+    import.meta.url,
+  ),
+  new URL(
+    "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+    import.meta.url,
+  ),
+];
+
 const title = "React Next Starter | Project guide";
 const description =
   "Explore a Next.js starter through a working color checker, component stories, tests and frontend skills.";
@@ -15,12 +26,24 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   title,
   description,
-  openGraph: { title, description, type: "website" },
+  openGraph: { title, description, url: "/", type: "website" },
 };
 
 export default async function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-template={await currentTemplate()}>
+      <head>
+        {fonts.map(({ pathname }) => (
+          <link
+            key={pathname}
+            rel="preload"
+            href={pathname}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content

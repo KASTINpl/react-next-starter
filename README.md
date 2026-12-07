@@ -1,10 +1,12 @@
 # React Next Starter
 
-A Next.js starter built around **Contrast desk**, a working color tool. Enter two hex colors to check the WCAG 2.2 contrast ratio for normal and large text. Copy the URL to share the pair. The form, presets and browser history work with JavaScript disabled.
+A Next.js starter built around **Contrast desk**, a working color tool. Enter two opaque sRGB hex colors to check the WCAG 2.2 contrast ratio for normal and large text. Copy the URL to share the pair. The form, presets and browser history work with JavaScript disabled.
 
 [Open the project guide](https://react-next-starter.vercel.app/) for setup instructions and ideas for your first change, or [try Contrast desk](https://react-next-starter.vercel.app/desk).
 
-![Contrast desk with a dark green and citron specimen and four passing contrast checks](docs/contrast-desk.png)
+[Use this template](https://github.com/new?template_name=react-next-starter&template_owner=KASTINpl) to start with a fresh Git history. [Browse releases](https://github.com/KASTINpl/react-next-starter/releases) for versioned source and migration notes.
+
+![Project guide showing the Apple-inspired template, three color presets and the template gallery](docs/project-guide.png)
 
 ## Templates and libraries
 
@@ -25,8 +27,10 @@ Open [localhost:3000](http://localhost:3000). Try [a pair that fails AA for norm
 
 ## Inside the example
 
+[View the Contrast desk screenshot](docs/contrast-desk.png).
+
 - [Color math](src/lib/contrast.ts) validates opaque sRGB hex values, expands shorthand and computes relative luminance. The report checks the original ratio against each threshold. It truncates the display to two decimal places. [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [enhanced contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html)
-- [The checker page](src/app/desk/page.tsx) reads a GET form through App Router search parameters. Invalid or repeated parameters show a recovery path. The URL holds all application state. The first render includes the tool and the results.
+- [The checker page](src/app/desk/page.tsx) reads a GET form through App Router search parameters. Invalid or repeated parameters show a recovery path. The URL holds the selected color pair. The first render includes the tool and the results.
 - [The report](src/components/contrast-report.tsx) is a plain React component. Its Storybook stories cover maximum contrast, identical colors and a ratio just below AA. Run `npm run storybook` and open [localhost:6006](http://localhost:6006).
 - [Browser tests](e2e/desk.spec.ts) exercise the production build on desktop and mobile layouts, including keyboard navigation, automated accessibility checks, invalid links and the 404 page.
 
@@ -52,7 +56,7 @@ Playwright runs the production build in Chromium at desktop and mobile viewport 
 ## Make it yours
 
 1. Replace the feature in `src/lib`, its page and its tests. Keep the report and its stories together when changing component props.
-2. Update the title, source link and footer in `src/app/layout.tsx`, then the structured data in the page, icon and social image. Set `SITE_URL` to the public origin **before building**. On Vercel the app can also use `VERCEL_PROJECT_PRODUCTION_URL`.
+2. Update the site name and links in `src/app/layout.tsx` and `src/app/page.tsx`. Update the metadata and JSON-LD on both pages, the icon, the social image and this README. Set `SITE_URL` to the public origin **before building**. On Vercel the app can also use `VERCEL_PROJECT_PRODUCTION_URL`.
 3. Run `npm run build && npm start` to serve the production app. Use a host that runs Next.js on Node. The page reads query parameters on each request.
 
 The original starter demonstrated Redux session state, MUI with Emotion, Jest, Cypress and Storybook. This rewrite keeps a tested component catalog and a real 404. Native controls, CSS and URL state cover the example. Vitest and Playwright replace the two old test runners. The project runs TypeScript 7 through the native compiler. Storybook uses the TypeScript 6 compatibility package to read props for Controls. [Storybook TypeScript support](https://storybook.js.org/docs/configure/integration/typescript)
@@ -61,4 +65,22 @@ The original starter demonstrated Redux session state, MUI with Emotion, Jest, C
 
 Start with [project instructions](AGENTS.md) and [three prompts for real changes](docs/prompts.md). The repo ships the public Impeccable and UI UX Pro Max frontend skills with their licenses. Both agents read the same files through `.claude/skills` and `.agents/skills`. [Skill sources and versions](docs/skills.md)
 
-The stack follows the [Next.js installation guide](https://nextjs.org/docs/app/getting-started/installation) and its [guide for coding agents](https://nextjs.org/docs/app/guides/ai-agents). For portfolio review, the example makes three skills visible in the code: React and TypeScript, reusable accessible components, and browser tests. These also appear in [CodiLime's frontend role in Poland](https://nofluffjobs.com/job/mid-senior-frontend-engineer-react-codilime-greater-poland).
+## Deploy and maintain a fork
+
+Use the repository root as the project directory on Vercel and select the Next.js preset with Node 26. For a Node host, build with `npm ci && npm run build` and serve with `npm start` behind HTTPS. HTML is rendered per request because the theme comes from a cookie. Keep HTML private at the CDN. Hashed assets can use long-lived caches.
+
+`SITE_URL` sets the origin for the canonical links, social images, robots and sitemap. On Vercel the production domain is the fallback. On other hosts copy `.env.example` to `.env.local` and replace localhost with the final HTTPS origin before building. Check both routes, `/robots.txt`, `/sitemap.xml` and `/opengraph-image` on your domain after deployment.
+
+To add a template, register its ID and label in `src/lib/templates.ts` and define tokens for it in `src/app/templates.css`. Check the guide, checker, error state and focus styles with the new theme. To add a package, add its purpose to `src/components/library-list.tsx`. Package names and versions come from the manifest.
+
+## Security and verification
+
+The public form accepts three or six hex digits. Only validated colors reach inline CSS. The template action writes one allowlisted preference to a first-party HttpOnly, SameSite=Lax cookie with Secure enabled in production. The example has no accounts, database or API credentials.
+
+The two application routes use a fresh script nonce per production response. Styles allow inline declarations for the color and type previews. The policy limits form submissions and framing to the same origin. If your fork adds an external service or embeds the demo on another site, review `src/proxy.ts` and `next.config.ts` for that origin.
+
+Report vulnerabilities privately through the [security policy](SECURITY.md). Run `npm audit` to check the lockfile against known advisories. Run Lighthouse against a production deployment of both routes on mobile and desktop. Repeat each profile three times and compare median LCP, CLS and total blocking time. Field INP needs actual user interactions. [Next.js production checklist](https://nextjs.org/docs/app/guides/production-checklist) · [Web Vitals](https://web.dev/articles/vitals)
+
+## License
+
+The starter code uses the [MIT license](LICENSE). The bundled frontend skills retain [their own licenses](docs/skills.md). The font packages include their SIL Open Font License notices.

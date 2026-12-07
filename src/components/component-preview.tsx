@@ -17,6 +17,14 @@ export function ComponentPreview({ templateName }: { templateName: string }) {
   const menuId = useId();
   return (
     <div className="previewPanel">
+      <noscript>
+        <style>
+          {
+            ".previewPanel .previewBar button, .previewPanel .previewControls, .previewPanel .specimenHero p { display: none }"
+          }
+        </style>
+        <p>Enable JavaScript to try the type controls and preview menu.</p>
+      </noscript>
       <div className="previewBar">
         <nav aria-label="Preview breadcrumb">
           <ol className="crumbs">

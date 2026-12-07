@@ -3,6 +3,20 @@ import { expect, test } from "@playwright/test";
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+  test("shows a static specimen and still changes the template", async ({
+    page,
+  }) => {
+    await page.goto("/#templates");
+    await expect(page.locator(".previewPanel noscript p")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Menu", exact: true }),
+    ).toBeHidden();
+    await page.getByRole("button", { name: /^Studio/ }).click();
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-template",
+      "studio",
+    );
+  });
   test("checks and shares a pair", async ({ page }) => {
     await page.goto("/desk");
     await page.getByLabel("Text color").fill("000");
@@ -111,4 +125,28 @@ test("switches site templates and uses the live controls", async ({ page }) => {
   await expect(theme).toHaveAttribute("data-template", "studio");
   await page.goto("/desk");
   await expect(theme).toHaveAttribute("data-template", "studio");
+});
+
+test("uses a fresh script nonce and a share image for each page", async ({
+  page,
+}) => {
+  const seenNonces = new Set<string>();
+  for (const path of ["/", "/desk", "/desk"]) {
+    const response = await page.goto(path);
+    const policy = await response?.headerValue("content-security-policy");
+    const nonce = policy?.match(/'nonce-([^']+)'/)?.[1] ?? "";
+    expect(nonce).toBeTruthy();
+    expect(seenNonces.has(nonce)).toBe(false);
+    seenNonces.add(nonce);
+    expect(
+      await page
+        .locator("script[src]")
+        .first()
+        .evaluate((el) => (el as HTMLScriptElement).nonce),
+    ).toBe(nonce);
+    const image = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute("content");
+    expect(image).toMatch(/^https?:\/\/[^/]+\/opengraph-image(?:\?|$)/);
+  }
 });

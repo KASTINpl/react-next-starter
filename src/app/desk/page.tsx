@@ -9,7 +9,20 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/desk" },
-  openGraph: { title, description },
+  openGraph: {
+    type: "website",
+    url: "/desk",
+    title,
+    description,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "React Next Starter",
+      },
+    ],
+  },
 };
 
 const applicationSchema = JSON.stringify({
