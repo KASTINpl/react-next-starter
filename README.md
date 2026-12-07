@@ -1,105 +1,50 @@
-# react-next-starter
+# React Next Starter
 
-![Github Workflow](https://github.com/KASTINpl/react-next-starter/workflows/Github%20Workflow/badge.svg)
-[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen.svg)](https://renovatebot.com)
+A Next.js starter built around **Contrast desk**, a working color tool. Enter two hex colors to check the WCAG 2.2 contrast ratio for normal and large text. Copy the URL to share the pair. The form, presets and browser history work with JavaScript disabled.
 
-Next.js starter with TS, MaterialUI, Redux, Storybook, Cypress and many more usable developer tools included
+![Contrast desk with a dark green and citron specimen and four passing contrast checks](docs/contrast-desk.png)
 
-## Features
+## Run it
 
-- [React](https://github.com/facebook/react/) ^18 + [Next.js](https://nextjs.org) ^13 + [TypeScript](https://github.com/Microsoft/TypeScript) ^5
-- [MUI](https://mui.com/) - Material UI ^5 with [SSR support](https://github.com/mui-org/material-ui/tree/master/examples/nextjs)
-- [Prettier](https://github.com/prettier/prettier) + [ESLint](https://github.com/eslint/eslint) + [AirBnb](https://github.com/airbnb/javascript/tree/master/packages/eslint-config-airbnb) + [Husky](https://github.com/typicode/husky)
-- [Redux](https://redux.js.org) + [Redux toolkit](https://redux-toolkit.js.org)
-- [Cypress](https://github.com/cypress-io/cypress) for `test:e2e`
-- [Jest](https://github.com/facebook/jest) + [Testing library](https://testing-library.com) for `test:unit`
-- [Storybook](https://github.com/storybooks/storybook) ^7
-- Github workflow for `lint` and `test`
-- [PlopJS](https://plopjs.com) scripts
-- bonus: `WindowProgressBar` component (loading page indicator)
-- bonus2: `WhiteSource` [Renovate](https://renovatebot.com) integration setup
+Use Node.js 24 LTS and npm. From a clone of this repo:
 
-## Getting started
-
-```bash
-yarn create next-app -e https://github.com/KASTINpl/react-next-starter APP_NAME
-cd APP_NAME
-yarn dev
+```sh
+npm ci
+npm run dev
 ```
 
-## All commands
+Open [localhost:3000](http://localhost:3000). Try [a pair that fails AA for normal text](http://localhost:3000/?ink=777&paper=fff). Change the text to `#767676` and check again to see the result cross the 4.5 threshold. The app uses local fonts and needs no accounts, keys or database.
 
-### `yarn dev`
+## Inside the example
 
-Runs development server on [localhost:3000](http://localhost:3000).
+- [Color math](src/lib/contrast.ts) validates opaque sRGB hex values, expands shorthand and computes relative luminance. The report checks the original ratio against each threshold. It truncates the display to two decimal places. [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [enhanced contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html)
+- [The page](src/app/page.tsx) reads a GET form through App Router search parameters. Invalid or repeated parameters show a recovery path. The URL holds all application state. The first render includes the tool and the results.
+- [The report](src/components/contrast-report.tsx) is a plain React component. Its Storybook stories cover maximum contrast, identical colors and a ratio just below AA. Run `npm run storybook` and open [localhost:6006](http://localhost:6006).
+- [Browser tests](e2e/desk.spec.ts) exercise the production build on desktop and mobile layouts, including keyboard navigation, automated accessibility checks, invalid links and the 404 page.
 
-### `yarn build`
+## Checks
 
-Build application for production use.
+| Command                   | What it checks                                      |
+| ------------------------- | --------------------------------------------------- |
+| `npm run lint`            | Biome lint, formatting and import order             |
+| `npm run typecheck`       | Generated Next.js route types and strict TypeScript |
+| `npm test`                | Hex parsing, link encoding and WCAG math in Vitest  |
+| `npm run build`           | Production app, metadata, social image and sitemap  |
+| `npm run build-storybook` | Static component catalog                            |
+| `npm run test:e2e`        | Playwright starts the production build on port 4173 |
 
-### `yarn start`
+Run `npx playwright install chromium` before the first browser test, or `npx playwright install --with-deps chromium` on Linux. Build the app before running E2E. GitHub Actions runs all checks on pull requests and pushes to main.
 
-Start built application. You need to run `build` first.
+## Make it yours
 
-### `yarn test`
+1. Replace the feature in `src/lib`, its page and its tests. Keep the report and its stories together when changing component props.
+2. Update the title, source link and footer in `src/app/layout.tsx`, then the structured data in the page, icon and social image. Set `SITE_URL` to the public origin **before building**. On Vercel the app can also use `VERCEL_PROJECT_PRODUCTION_URL`.
+3. Run `npm run build && npm start` to serve the production app. Use a host that runs Next.js on Node. The page reads query parameters on each request.
 
-Run all tests.
+The original starter demonstrated Redux session state, MUI with Emotion, Jest, Cypress and Storybook. This rewrite keeps a tested component catalog and a real 404. Native controls, CSS and URL state cover the example. Vitest and Playwright replace the two old test runners. TypeScript 6 is pinned because Storybook's component controls use its compiler API. [Storybook TypeScript support](https://storybook.js.org/docs/configure/integration/typescript)
 
-### `yarn test:unit`
+## Work with an AI coding agent
 
-Run all unit tests with jest.
+Start with [project instructions](AGENTS.md) and [three prompts for real changes](docs/prompts.md). The repo ships the public Impeccable and UI UX Pro Max frontend skills with their licenses. Both agents read the same files through `.claude/skills` and `.agents/skills`. [Skill sources and versions](docs/skills.md)
 
-### `yarn test:unit:coverage`
-
-Run all unit tests with jest and generate coverage reports. This will fail if constraints `coverageThreshold` in `jest.config.js` are violated.
-
-### `yarn test:unit:update`
-
-Run all unit tests with jest and update all outdated snapshots.
-
-### `yarn test:unit:watch`
-
-Run all unit tests with jest using developer mode - watching all the changes.
-
-### `yarn test:e2e`
-
-Run all integration tests with headless cypress.
-
-### `yarn test:e2e:ui`
-
-Run all integration tests with cypress UI.
-
-### `yarn test`
-
-Run `test:unit` and `test:e2e` in parallel
-
-### `yarn lint:types`
-
-Run ESlint check
-
-### `yarn lint:format`
-
-Run Prettier check
-
-### `yarn lint`
-
-Run `lint:types` and `lint:format` in parallel
-
-### `yarn storybook`
-
-Run Storybook server.
-
-### `yarn build-storybook`
-
-Build Storybook documentation for production use.
-
-### `yarn plop component NewComponent`
-
-Create a new component
-see `./plop-templates/component`
-
-## Useful links, articles and manuals
-
-- [How to Test React Components in TypeScript](https://www.pluralsight.com/guides/how-to-test-react-components-in-typescript)
-- [Setup Next.js with Typescript, Jest and React Testing Library](https://dev.to/maciekgrzybek/setup-next-js-with-typescript-jest-and-react-testing-library-28g5)
-- [How to Start Testing Your React Apps Using the React Testing Library and Jest](https://www.freecodecamp.org/news/8-simple-steps-to-start-testing-react-apps-using-react-testing-library-and-jest/#5-testing-react-redux)
+The stack follows the [Next.js installation guide](https://nextjs.org/docs/app/getting-started/installation) and its [guide for coding agents](https://nextjs.org/docs/app/guides/ai-agents). For portfolio review, the example makes three skills visible in the code: React and TypeScript, reusable accessible components, and browser tests. These also appear in [CodiLime's frontend role in Poland](https://nofluffjobs.com/job/mid-senior-frontend-engineer-react-codilime-greater-poland).
