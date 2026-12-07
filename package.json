@@ -17,7 +17,7 @@
     "build-storybook": "storybook build --disable-telemetry"
   },
   "engines": {
-    "node": "^24.0.0 || ^26.0.0"
+    "node": "26.x"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
@@ -31,11 +31,12 @@
     "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.65.2",
     "@storybook/nextjs-vite": "11.0.2",
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@typescript/native": "npm:typescript@7.0.2",
     "storybook": "11.0.2",
-    "typescript": "6.0.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "8.4.1",
     "vitest": "5.1.2"
   },

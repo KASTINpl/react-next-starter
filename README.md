@@ -6,9 +6,15 @@ A Next.js starter built around **Contrast desk**, a working color tool. Enter tw
 
 ![Contrast desk with a dark green and citron specimen and four passing contrast checks](docs/contrast-desk.png)
 
+## Templates and libraries
+
+The [template gallery](https://react-next-starter.vercel.app/#templates) opens in the Apple-inspired style. Editorial keeps the original paper and serif design. Studio uses a dark canvas. Each choice sets a first-party preference cookie for a year and applies across the guide and the checker. The preview includes a typeface selector, size slider, help popover and navigation drawer.
+
+The [library list](https://react-next-starter.vercel.app/#libraries) reads runtime and development packages from the project manifest. The TypeScript compiler and the Storybook compatibility API are listed separately.
+
 ## Run it
 
-Use Node.js 24 LTS and npm. From a clone of this repo:
+Use Node.js 26 LTS and npm. From a clone of this repo:
 
 ```sh
 npm ci
@@ -39,7 +45,7 @@ Run `npx playwright install chromium` before the first browser test, or `npx pla
 
 ### Version choices and test scope
 
-The Node type definitions follow the oldest supported runtime, Node 24. React DOM and its types use the same major version as React. Storybook uses the Vite adapter and typed component stories. Vite also runs the unit tests. Next.js builds the application with Turbopack.
+Node.js 26 LTS is used locally, in CI and on Vercel. The Node type definitions follow this major version. React DOM and its types use the same major version as React. Storybook uses the Vite adapter and typed component stories. Vite also runs the unit tests. Next.js builds the application with Turbopack.
 
 Playwright runs the production build in Chromium at desktop and mobile viewport sizes. The suite covers keyboard navigation and a JavaScript-disabled form. The axe checks cover machine-testable rules. For changes to focus, colors or layout, also review the interface by hand. [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing)
 
@@ -49,7 +55,7 @@ Playwright runs the production build in Chromium at desktop and mobile viewport 
 2. Update the title, source link and footer in `src/app/layout.tsx`, then the structured data in the page, icon and social image. Set `SITE_URL` to the public origin **before building**. On Vercel the app can also use `VERCEL_PROJECT_PRODUCTION_URL`.
 3. Run `npm run build && npm start` to serve the production app. Use a host that runs Next.js on Node. The page reads query parameters on each request.
 
-The original starter demonstrated Redux session state, MUI with Emotion, Jest, Cypress and Storybook. This rewrite keeps a tested component catalog and a real 404. Native controls, CSS and URL state cover the example. Vitest and Playwright replace the two old test runners. TypeScript 6 is pinned because Storybook's component controls use its compiler API. [Storybook TypeScript support](https://storybook.js.org/docs/configure/integration/typescript)
+The original starter demonstrated Redux session state, MUI with Emotion, Jest, Cypress and Storybook. This rewrite keeps a tested component catalog and a real 404. Native controls, CSS and URL state cover the example. Vitest and Playwright replace the two old test runners. The project runs TypeScript 7 through the native compiler. Storybook uses the TypeScript 6 compatibility package to read props for Controls. [Storybook TypeScript support](https://storybook.js.org/docs/configure/integration/typescript)
 
 ## Work with an AI coding agent
 

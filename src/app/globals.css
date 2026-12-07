@@ -100,10 +100,10 @@ h2 {
   font-weight: 650;
   letter-spacing: -0.035em;
 }
-form {
+.editor form {
   margin: 1.25rem 0 1.5rem;
 }
-form label {
+.editor form label {
   display: grid;
   gap: 0.3rem;
   margin-top: 0.8rem;
@@ -116,7 +116,7 @@ form label {
   padding: 0 0.7rem;
   gap: 0.7rem;
   border: 1px solid #758277;
-  background: #fff;
+  background: var(--surface, #fff);
 }
 .field i,
 .chips i {
@@ -126,7 +126,7 @@ form label {
   border: 1px solid #0004;
   border-radius: 50%;
 }
-input {
+.editor input {
   font:
     1rem ui-monospace,
     monospace;
@@ -146,9 +146,9 @@ input {
   margin: 0.6rem 0;
 }
 #pair-error {
-  color: #8c2c26;
+  color: var(--fail, #8c2c26);
 }
-button {
+.editor button {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -157,14 +157,14 @@ button {
   margin-top: 1rem;
   padding: 0.75rem 1rem;
   border: 0;
-  color: white;
-  background: var(--ink);
+  color: var(--on-action, white);
+  background: var(--action, var(--ink));
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
-button:hover {
-  background: #345140;
+.editor button:hover {
+  background: var(--hover-action, #345140);
 }
 h3 {
   font-weight: 650;
@@ -240,7 +240,7 @@ h3 {
   font-size: 1.55rem;
 }
 .empty {
-  background: #eeeee7;
+  background: var(--surface, #eeeee7);
   align-content: center;
   display: block;
 }
@@ -281,10 +281,10 @@ tbody th {
   font-weight: 500;
 }
 .pass {
-  color: #32603b;
+  color: var(--pass, #32603b);
 }
 .fail {
-  color: #8c3525;
+  color: var(--fail, #8c3525);
 }
 footer {
   border-bottom: 0;

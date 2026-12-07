@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LibraryList } from "../components/library-list";
+import { TemplateGallery } from "../components/template-gallery";
 import { pairUrl, presets } from "../lib/contrast";
+import { currentTemplate } from "../lib/template-preference";
 import "./guide.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -41,7 +44,7 @@ const schema = JSON.stringify({
   runtimePlatform: "Node.js",
 });
 
-export default function ProjectGuide() {
+export default async function ProjectGuide() {
   return (
     <main className="guide" id="main">
       <script type="application/ld+json">{schema}</script>
@@ -52,18 +55,18 @@ export default function ProjectGuide() {
             Starter<span>.</span>
           </h1>
           <p className="guideLead">
-            A Next.js project you can take apart. Follow one feature from its
-            first input to a tested, shareable result.
+            Build from a working example. Explore the UI templates, inspect the
+            components, or follow a color pair from input to contrast report.
           </p>
           <div className="guideActions">
-            <Link className="primaryLink" href="/desk">
-              Try Contrast desk <span aria-hidden="true">↗</span>
+            <Link className="primaryLink" href="#templates">
+              Explore templates <span aria-hidden="true">↗</span>
             </Link>
             <a href="#setup">Run it locally</a>
           </div>
         </div>
         <section className="sampleSheet" aria-labelledby="sample-title">
-          <h2 id="sample-title">Inside the example</h2>
+          <h2 id="sample-title">Contrast desk</h2>
           <p>Pick a pair to open its WCAG text contrast report.</p>
           <div className="samples">
             {presets.map(({ name, ink, paper }) => (
@@ -83,6 +86,7 @@ export default function ProjectGuide() {
           </div>
         </section>
       </div>
+      <TemplateGallery active={await currentTemplate()} />
       <section className="guideSection">
         <h2>What’s inside</h2>
         <div className="featureList">
@@ -95,11 +99,12 @@ export default function ProjectGuide() {
           ))}
         </div>
       </section>
+      <LibraryList />
       <section className="guideSection" id="setup">
         <h2>Run it locally</h2>
         <div className="setup">
           <p>
-            With Node.js 24 and npm installed, run these commands in a terminal.
+            With Node.js 26 and npm installed, run these commands in a terminal.
           </p>
           <pre>
             <code>{`git clone https://github.com/KASTINpl/react-next-starter.git

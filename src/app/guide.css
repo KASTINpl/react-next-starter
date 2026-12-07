@@ -36,14 +36,14 @@
   min-height: 44px;
 }
 .primaryLink {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--action, var(--ink));
+  color: var(--on-action, var(--paper));
   padding: 0.7rem 1rem;
   gap: 1.5rem;
   text-decoration: none;
 }
 .primaryLink:hover {
-  background: #345140;
+  background: var(--hover-action, #345140);
 }
 .sampleSheet {
   border: 1px solid var(--ink);

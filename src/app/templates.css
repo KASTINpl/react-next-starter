@@ -1,0 +1,426 @@
+:root {
+  --surface: #fff;
+  --action: #20342b;
+  --on-action: white;
+  --hover-action: #345140;
+  --soft: #efece1;
+  --radius: 2px;
+  --display: "Instrument Serif", Georgia, serif;
+}
+:root[data-template="apple"] {
+  --ink: #191a20;
+  --paper: #fff;
+  --muted: #565963;
+  --line: #d5d7df;
+  --accent: #065dbc;
+  --action: #065dbc;
+  --on-action: white;
+  --hover-action: #074c97;
+  --surface: #fff;
+  --soft: #f4f5f8;
+  --radius: 18px;
+  --display: "DM Sans Variable", system-ui, sans-serif;
+}
+:root[data-template="studio"] {
+  color-scheme: dark;
+  --ink: #f4f2e9;
+  --paper: #17191d;
+  --muted: #babcc3;
+  --line: #50535a;
+  --accent: #ffd18b;
+  --action: #ffd18b;
+  --on-action: #20190f;
+  --hover-action: #f4bb68;
+  --surface: #23262b;
+  --soft: #2c2f35;
+  --radius: 4px;
+  --display: ui-monospace, monospace;
+  --pass: #94dfa5;
+  --fail: #ffa49c;
+}
+[data-template]
+  :is(.guideHero h1, .intro h1, .guideSection > h2, .sectionHeading h2) {
+  font-family: var(--display);
+}
+[data-template="apple"]
+  :is(.guideHero h1, .intro h1, .guideSection > h2, .sectionHeading h2) {
+  font-weight: 650;
+  letter-spacing: -0.06em;
+}
+[data-template="studio"]
+  :is(.guideHero h1, .intro h1, .guideSection > h2, .sectionHeading h2) {
+  font-weight: 550;
+  letter-spacing: -0.07em;
+}
+[data-template="apple"] .mast,
+[data-template="apple"] footer {
+  border-color: var(--line);
+}
+[data-template="apple"] .primaryLink,
+[data-template="apple"] .editor button {
+  border-radius: 100px;
+}
+[data-template] .primaryLink {
+  width: fit-content;
+}
+[data-template="apple"] .sampleSheet {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+[data-template="apple"] .swatchType {
+  border-radius: 12px;
+}
+[data-template="apple"] .guideHero {
+  align-items: center;
+}
+[data-template="studio"] .sampleSheet {
+  background: var(--surface);
+  border-color: var(--line);
+}
+[data-template="studio"] .skip:focus {
+  color: var(--paper);
+}
+[data-template="studio"] :focus-visible {
+  outline-color: #a6cfff;
+}
+.mast nav {
+  align-items: center;
+}
+.gallery,
+.librarySection {
+  padding: clamp(2rem, 4vw, 3.8rem) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.sectionHeading {
+  margin-bottom: 1.75rem;
+}
+.sectionHeading h2 {
+  font: 400 clamp(2rem, 3.4vw, 3.3rem) / 1.1 var(--display);
+  letter-spacing: -0.04em;
+}
+.sectionHeading p,
+.specimenHero p,
+.typePopover p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0.6rem 0 0;
+}
+.galleryGrid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+  gap: clamp(1rem, 3.5vw, 3.5rem);
+  align-items: start;
+}
+.templateChoices {
+  display: grid;
+  gap: 0.45rem;
+}
+.templateOption,
+.subtleButton,
+.previewControls select {
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: min(var(--radius), 10px);
+}
+.templateOption {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  text-align: start;
+  padding: 0.85rem;
+  gap: 0.75rem;
+  width: 100%;
+}
+.templateOption[aria-pressed="true"] {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.templateOption small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.4;
+  margin-top: 0.18rem;
+}
+.templateOption i {
+  color: var(--accent);
+  font-style: normal;
+  width: 1em;
+}
+.templateIcon {
+  width: 2.7rem;
+  height: 2.7rem;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  border-radius: 5px;
+  font-size: 1.5rem;
+}
+.icon-apple {
+  background: #e6edf9;
+  color: #154480;
+  font-weight: 650;
+}
+.icon-editorial {
+  font-family: "Instrument Serif", serif;
+  background: #e2efad;
+  color: #24362e;
+}
+.icon-studio {
+  font-family: ui-monospace, monospace;
+  background: #2c2f35;
+  color: #ffd18b;
+}
+.previewPanel {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.previewBar,
+.previewControls,
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1.15rem;
+}
+.crumbs {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.83rem;
+}
+.crumbs li + li::before {
+  content: "/";
+  color: var(--muted);
+  padding-inline-end: 0.55rem;
+}
+.crumbs a,
+.subtleButton,
+.drawer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.subtleButton {
+  padding: 0.4rem 0.8rem;
+  gap: 0.6rem;
+  font-weight: 550;
+  font-size: 0.88rem;
+}
+.templateOption:hover,
+.subtleButton:hover {
+  background: var(--soft);
+}
+.specimenHero {
+  background: var(--soft);
+  padding: clamp(1.4rem, 5cqi, 3rem);
+  min-height: 13rem;
+  display: grid;
+  align-content: center;
+}
+[data-template="apple"] .specimenHero {
+  background: #eaf1ff;
+}
+[data-template="editorial"] .specimenHero {
+  background: #e2efad;
+}
+.specimenHero h3 {
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.previewControls {
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.15rem;
+}
+.previewControls label {
+  display: grid;
+  flex: 1;
+  min-width: 8rem;
+  gap: 0.3rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.previewControls label > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.previewControls label span[aria-hidden] {
+  color: var(--muted);
+  font-weight: 400;
+}
+.previewControls select,
+.previewControls input {
+  width: 100%;
+  margin: 0;
+  min-height: 44px;
+  accent-color: var(--action);
+}
+.previewControls select {
+  padding: 0 0.6rem;
+}
+.typePopover,
+.drawer {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 1.3rem;
+}
+.typePopover {
+  border-radius: var(--radius);
+  max-width: min(23rem, calc(100vw - 2rem));
+  margin: auto;
+  box-shadow: 0 12px 50px #16162222;
+}
+.typePopover .subtleButton {
+  margin-top: 1rem;
+}
+.helpControl summary {
+  cursor: pointer;
+}
+.fallbackHelp {
+  display: none;
+}
+@supports not selector(:popover-open) {
+  .fallbackHelp {
+    display: block;
+  }
+  .nativeHelp,
+  .typePopover {
+    display: none;
+  }
+}
+.drawer {
+  margin: 0 0 0 auto;
+  inset: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100%;
+  width: min(22rem, 90vw);
+  max-width: 100%;
+  border-block: 0;
+  border-right: 0;
+}
+.drawer::backdrop {
+  background: #10141d66;
+}
+.drawerHeader {
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.drawer nav {
+  display: grid;
+  margin-top: 1.2rem;
+}
+.drawer a {
+  justify-content: space-between;
+  padding: 0.6rem 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] {
+    animation: drawerIn 0.22s ease-out;
+  }
+  @keyframes drawerIn {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+html:has(.drawer[open]) {
+  overflow: hidden;
+}
+.libraryGroup {
+  border-block-start: 1px solid var(--line);
+}
+.libraryGroup summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 600;
+  min-height: 48px;
+}
+.libraryGroup summary span {
+  font-size: 0.83rem;
+  font-weight: 450;
+  color: var(--muted);
+  margin-left: 0.8rem;
+}
+.libraryGroup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.libraryGroup li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+}
+.libraryGroup a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.libraryGroup li > span,
+.libraryGroup code {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (max-width: 46rem) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+  .mast nav {
+    flex-wrap: wrap;
+  }
+  .libraryGroup li {
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 34rem) {
+  .libraryGroup li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0.45rem 0;
+  }
+  .libraryGroup li > span {
+    grid-row: 2;
+  }
+  .libraryGroup code {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .libraryGroup a {
+    min-height: 44px;
+  }
+  .previewBar {
+    gap: 0.4rem;
+  }
+}
+
+@supports (position-area: top) {
+  .typePopover {
+    inset: auto;
+    position-area: top span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin: 0.5rem 0;
+  }
+}

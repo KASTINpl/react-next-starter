@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "./globals.css";
+import { currentTemplate } from "../lib/template-preference";
+import "./templates.css";
 import { siteUrl } from "../lib/site";
 
 const title = "React Next Starter | Project guide";
@@ -16,9 +18,9 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website" },
 };
 
-export default function Layout({ children }: { children: ReactNode }) {
+export default async function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-template={await currentTemplate()}>
       <body>
         <a className="skip" href="#main">
           Skip to content
@@ -30,6 +32,8 @@ export default function Layout({ children }: { children: ReactNode }) {
               React Next Starter
             </Link>
             <nav aria-label="Project navigation">
+              <Link href="/#templates">Templates</Link>
+              <Link href="/#libraries">Libraries</Link>
               <Link href="/desk">Contrast desk</Link>
               <a href="https://github.com/KASTINpl/react-next-starter">
                 Source code ↗

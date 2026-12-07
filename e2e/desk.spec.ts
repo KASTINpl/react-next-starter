@@ -69,3 +69,46 @@ test("opens a sample from the project guide", async ({ page }) => {
   await expect(page).toHaveURL(/\/desk\?/);
   await expect(page.getByLabel("Text color")).toHaveValue("#512942");
 });
+
+test("switches site templates and uses the live controls", async ({ page }) => {
+  await page.goto("/#templates");
+  const theme = page.locator("html");
+  await expect(theme).toHaveAttribute("data-template", "apple");
+  await page.getByRole("button", { name: /^Editorial/ }).click();
+  await expect(theme).toHaveAttribute("data-template", "editorial");
+  await page.reload();
+  await expect(theme).toHaveAttribute("data-template", "editorial");
+  const face = page.getByRole("combobox", { name: "Typeface" });
+  await face.selectOption("Mono");
+  const heading = page.getByRole("heading", { name: "Form & function." });
+  await expect(heading).toHaveCSS("font-family", /monospace/);
+  const slider = page.getByRole("slider", { name: /Type size/ });
+  await slider.focus();
+  await slider.press("End");
+  await expect(heading).toHaveCSS("font-size", "72px");
+  await page.getByRole("button", { name: "Type guide" }).click();
+  await expect(page.getByText("Choosing a typeface")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("Choosing a typeface")).toBeHidden();
+  const menu = page.getByRole("button", { name: "Menu", exact: true });
+  await menu.click();
+  const drawer = page.getByRole("dialog", { name: "Preview menu" });
+  await expect(drawer).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await drawer.getByRole("link", { name: "Libraries" }).click();
+  await expect(drawer).toBeHidden();
+  await expect(page).toHaveURL(/#libraries$/);
+  await page
+    .locator("#libraries summary")
+    .filter({ hasText: "Development and testing" })
+    .click();
+  await expect(
+    page.getByRole("link", { name: "@typescript/native", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /^Studio/ }).click();
+  await expect(theme).toHaveAttribute("data-template", "studio");
+  await page.goto("/desk");
+  await expect(theme).toHaveAttribute("data-template", "studio");
+});
