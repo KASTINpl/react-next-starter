@@ -345,6 +345,9 @@ footer {
     padding-block: 0.3rem;
   }
   .mast nav {
-    gap: 1.5rem;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0.3rem;
   }
 }
