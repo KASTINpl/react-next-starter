@@ -4412,6 +4412,11 @@
       );
       if (!res.ok) {
         const errBody = await res.json().catch(() => ({}));
+        // A refusal the server words for the person (no chat session) shows as is.
+        if (errBody.error === 'manual_edit_apply_unavailable' && errBody.message) {
+          showToast(errBody.message, 8000);
+          return;
+        }
         throw new Error(errBody.error || ('HTTP ' + res.status));
       }
       const result = await res.json();
@@ -10657,6 +10662,7 @@ void main() {
   let steerLocked = false;
   let steerRequestId = null;
   let steerPendingMessage = '';
+  const steerTimedOutIds = new Set();
   let steerInputWasFocused = false;
   let pageChatDotsEl = null;
   let steerAwaitTimer = null;
@@ -11244,10 +11250,9 @@ void main() {
     clearSteerAwaitTimer();
     steerAwaitTimer = setTimeout(() => {
       if (!steerLocked || steerRequestId !== id) return;
-      unlockSteerChat({
-        error: steerTimeoutMessage(),
-        restoreMessage: steerPendingMessage,
-      });
+      // The steer stays queued on the server until steer_done, so refilling the input would invite a duplicate.
+      steerTimedOutIds.add(id);
+      unlockSteerChat({ error: steerTimeoutMessage() });
     }, STEER_AWAIT_TIMEOUT_MS);
   }
 
@@ -11259,10 +11264,10 @@ void main() {
   function steerTimeoutMessage() {
     const head = 'Steer timed out after 2 minutes. ';
     if (steerQueuedBehindGeneration()) {
-      return head + 'The agent is still busy with the current generation - your message was not lost, but it never got picked up. Send it again once the variants land.';
+      return head + 'The agent is still busy with the current generation. Your message is queued and the agent picks it up once the variants land.';
     }
     if (!agentPollingConnected) {
-      return head + 'No agent is polling right now. Run impeccable live-poll, then send it again.';
+      return head + 'No agent is polling right now. Your message is queued: run impeccable live-poll and the agent picks it up.';
     }
     return head + 'The agent picked it up but never replied with steer_done. Check the agent session for a stalled or failed steer.';
   }
@@ -11597,6 +11602,10 @@ void main() {
   }
 
   function maybeCompleteSteer(msg) {
+    if (msg.type === 'steer_done' && steerTimedOutIds.delete(msg.id)) {
+      showToast(msg.message || 'Queued steer applied', 4000);
+      return true;
+    }
     if (!steerRequestId || msg.id !== steerRequestId) return false;
     if (msg.type === 'steer_done') {
       unlockSteerChat({ message: msg.message, file: msg.file });
