@@ -16,6 +16,7 @@
 .ideas li {
   line-height: 1.55;
   max-width: 65ch;
+  text-wrap: pretty;
   color: var(--muted);
 }
 .guideLead {
