@@ -2,6 +2,8 @@
 
 Read the feature and its tests before editing. The app lives in `src/app`, color math in `src/lib/contrast.ts`, and the display component in `src/components`. Node 26 and `npm ci` reproduce the CI setup.
 
+Use the [project's ADAPTIVE 5 mentor](.claude/skills/mentor-biznesowy/SKILL.md) for questions about the site's purpose, audience, or direction.
+
 When updating the public guide or README, explain stack choices through working features. Keep job ads and hiring research out of those documents.
 
 For a Next.js API, search `node_modules/next/dist/docs/llms.txt` after installing dependencies. Open the matching local guide. Its version matches the lockfile.
