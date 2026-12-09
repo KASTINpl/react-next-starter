@@ -1,4 +1,3 @@
 {
-  "extends": ["config:recommended"],
-  "labels": ["dependencies"]
+  "enabled": false
 }
