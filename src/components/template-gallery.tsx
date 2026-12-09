@@ -7,14 +7,16 @@ export function TemplateGallery({ active }: { active: Template }) {
   return (
     <section id="templates" className="gallery" aria-labelledby="gallery-title">
       <div className="sectionHeading">
-        <h2 id="gallery-title">Templates</h2>
-        <p>Choose a style for the whole starter. Your browser remembers it.</p>
+        <h2 id="gallery-title">Themes</h2>
+        <p>
+          Try a theme across the site. Your choice is saved in this browser.
+        </p>
       </div>
       <div className="galleryGrid">
         <form
           className="templateChoices"
           action={chooseTemplate}
-          aria-label="Site template"
+          aria-label="Site theme"
         >
           {templates.map(({ id, label, detail }) => (
             <button

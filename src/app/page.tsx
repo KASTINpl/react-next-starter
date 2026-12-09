@@ -1,38 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { LibraryList } from "../components/library-list";
 import { TemplateGallery } from "../components/template-gallery";
-import { pairUrl, presets } from "../lib/contrast";
 import { currentTemplate } from "../lib/template-preference";
 import "./guide.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 const repository = "https://github.com/KASTINpl/react-next-starter";
 const source = `${repository}/blob/main/`;
-const features = [
+const firstChanges = [
   [
-    "App Router and TypeScript",
-    "Follow a color pair from a plain GET form to a server-rendered result. The URL keeps it shareable, even with JavaScript off.",
-    "Read the checker page",
-    "src/app/desk/page.tsx",
+    "Replace the home page",
+    "Edit the component that renders the / route.",
+    "src/app/page.tsx",
   ],
   [
-    "A component you can test",
-    "Open the contrast report in Storybook. Its three stories show a perfect score, identical colors and a ratio just below the AA threshold.",
-    "Explore the stories",
+    "Set the site name",
+    "Change the page title and the navigation shared by every route.",
+    "src/app/layout.tsx",
+  ],
+  [
+    "Style a theme",
+    "Change its colors, fonts and corner radius in one stylesheet.",
+    "src/app/templates.css",
+  ],
+  [
+    "Preview a component",
+    "Run npm run storybook to preview the same component with different props.",
     "src/components/contrast-report.stories.tsx",
-  ],
-  [
-    "Checks before release",
-    "Vitest checks the color math. Playwright checks the form, keyboard navigation and recovery from invalid links. Biome, types and both builds run in CI.",
-    "See the workflow",
-    ".github/workflows/main.yml",
-  ],
-  [
-    "Prompts and frontend skills",
-    "Give a coding agent a small change with a clear result. The repo includes project instructions, sample prompts, Impeccable and UI UX Pro Max.",
-    "Try a prompt",
-    "docs/prompts.md",
   ],
 ] as const;
 const schema = JSON.stringify({
@@ -55,95 +49,48 @@ export default async function ProjectGuide() {
             Starter<span>.</span>
           </h1>
           <p className="guideLead">
-            Start your next website with React and Next.js. Choose a theme,
-            build your pages and test your components.
+            Build a React and TypeScript website with the Next.js App Router.
+            Start with three themes, a Storybook catalog and tests that run on
+            pull requests.
           </p>
           <div className="guideActions">
-            <Link className="primaryLink" href="#templates">
-              Explore templates <span aria-hidden="true">↗</span>
-            </Link>
+            <a className="primaryLink" href={`${repository}/generate`}>
+              Use this template <span aria-hidden="true">↗</span>
+            </a>
             <a href="#setup">Run it locally</a>
           </div>
         </div>
-        <section className="sampleSheet" aria-labelledby="sample-title">
-          <h2 id="sample-title">Contrast desk</h2>
-          <p>Pick a pair to open its WCAG text contrast report.</p>
-          <div className="samples">
-            {presets.map(({ name, ink, paper }) => (
-              <a href={pairUrl(ink, paper)} key={name}>
-                <span
-                  className="swatchType"
-                  aria-hidden="true"
-                  style={{ color: ink, backgroundColor: paper }}
-                >
-                  Aa
-                </span>
-                <span className="swatchName">
-                  {name} <span aria-hidden="true">↗</span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-      </div>
-      <section className="guideSection" id="setup">
-        <h2>Run it locally</h2>
-        <div className="setup">
+        <section className="setup" id="setup" aria-labelledby="setup-title">
+          <h2 id="setup-title">Run it locally</h2>
           <p>
-            Install Node.js 26 and npm, then run these commands in a terminal.
+            Clone your repository and open its directory. With Node.js 26 and
+            npm installed, run the two commands below.
           </p>
           <pre>
-            <code>{`git clone https://github.com/KASTINpl/react-next-starter.git
-cd react-next-starter
-npm ci
+            <code>{`npm ci
 npm run dev`}</code>
           </pre>
           <p>
-            Open <code>http://localhost:3000</code> to see the site. Edit{" "}
-            <code>src/app/page.tsx</code> to change the home page.
+            Open <code>http://localhost:3000</code> in your browser.
           </p>
-          <p>
-            For the component catalog, run <code>npm run storybook</code> in a
-            second terminal and open <code>http://localhost:6006</code>.
-          </p>
-        </div>
-      </section>
-      <TemplateGallery active={await currentTemplate()} />
+        </section>
+      </div>
       <section className="guideSection">
-        <h2>What’s inside</h2>
+        <h2>Your first changes</h2>
         <div className="featureList">
-          {features.map(([heading, body, label, path]) => (
+          {firstChanges.map(([heading, body, path]) => (
             <article key={path}>
               <h3>{heading}</h3>
               <p>{body}</p>
-              <a href={source + path}>{label} ↗</a>
+              <a href={source + path}>
+                <code>{path}</code>
+              </a>
             </article>
           ))}
         </div>
       </section>
+      <TemplateGallery active={await currentTemplate()} />
       <LibraryList />
-      <section className="guideSection">
-        <h2>Where to take it next</h2>
-        <div className="ideas">
-          <p>Pick a direction for your own fork.</p>
-          <ul>
-            <li>
-              <strong>Brand palette checker.</strong> Load a team’s design
-              tokens and flag text and background combinations that fall below
-              AA.
-            </li>
-            <li>
-              <strong>Component library.</strong> Extract the color field and
-              report into reusable components. Add stories for invalid inputs
-              and small screens.
-            </li>
-            <li>
-              <strong>Theme comparison.</strong> Put light and dark themes side
-              by side and keep both pairs in one shareable URL.
-            </li>
-          </ul>
-        </div>
-      </section>
     </main>
   );
 }

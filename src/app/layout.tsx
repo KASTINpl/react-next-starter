@@ -19,9 +19,9 @@ const fonts = [
   ),
 ];
 
-const title = "React Next Starter | Project guide";
+const title = "React Next Starter | Frontend starter for Next.js";
 const description =
-  "Explore a Next.js starter through a working color checker, component stories, tests and frontend skills.";
+  "Start a React and TypeScript website with the Next.js App Router, three themes, Storybook and a GitHub Actions test workflow.";
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title,
@@ -55,19 +55,19 @@ export default async function Layout({ children }: { children: ReactNode }) {
               React Next Starter
             </Link>
             <nav aria-label="Project navigation">
-              <Link href="/#templates">Templates</Link>
+              <Link href="/#templates">Themes</Link>
               <Link href="/#libraries">Libraries</Link>
-              <Link href="/desk">Contrast desk</Link>
+              <Link href="/desk">Example app</Link>
               <a href="https://github.com/KASTINpl/react-next-starter">
-                Source code ↗
+                GitHub ↗
               </a>
             </nav>
           </header>
           {children}
           <footer>
             <span>React Next Starter</span>
-            <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">
-              WCAG 2.2 reference ↗
+            <a href="https://github.com/KASTINpl/react-next-starter/blob/main/LICENSE">
+              MIT license ↗
             </a>
           </footer>
         </div>

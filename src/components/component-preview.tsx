@@ -29,7 +29,7 @@ export function ComponentPreview({ templateName }: { templateName: string }) {
         <nav aria-label="Preview breadcrumb">
           <ol className="crumbs">
             <li>
-              <a href="#templates">Templates</a>
+              <a href="#templates">Themes</a>
             </li>
             <li aria-current="page">{templateName}</li>
           </ol>
@@ -133,7 +133,7 @@ export function ComponentPreview({ templateName }: { templateName: string }) {
         </div>
         <nav aria-label="Preview menu links">
           {[
-            ["Templates", "#templates"],
+            ["Themes", "#templates"],
             ["Libraries", "#libraries"],
             ["Run it locally", "#setup"],
             ["Contrast desk", "/desk"],

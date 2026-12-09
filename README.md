@@ -1,10 +1,12 @@
 # React Next Starter
 
-A starting point for frontend websites built with React, Next.js and TypeScript. Choose one of three visual themes, build your pages in the App Router and preview your components in Storybook. Unit tests, browser tests and CI are already set up.
+Use this repository as the base for a React and TypeScript website with the Next.js App Router. It includes three themes, a Storybook catalog and a GitHub Actions workflow for linting, type checks, tests and production builds.
+
+[Use this template](https://github.com/KASTINpl/react-next-starter/generate) to create your own repository, or [explore the live starter](https://react-next-starter.vercel.app/).
 
 ## Run it locally
 
-Install Node.js 26 and npm, then run:
+With Node.js 26 and npm installed, clone the starter and start the dev server. If you created a repository from the template, use its clone URL and directory name below.
 
 ```sh
 git clone https://github.com/KASTINpl/react-next-starter.git
@@ -15,14 +17,14 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). Local development needs no API keys, database or environment file.
 
-To start your own project with a fresh Git history, [use this template](https://github.com/new?template_name=react-next-starter&template_owner=KASTINpl) and clone your new repository instead.
+## Make your first change
 
-## Make it yours
+Edit the heading in [src/app/page.tsx](src/app/page.tsx) and save. The home page updates while the dev server is running. To add a route, create `src/app/about/page.tsx` with a default React component export and open `/about`.
 
-- **Pages** — Edit the home page in [src/app/page.tsx](src/app/page.tsx). Set the site name, navigation and metadata in [src/app/layout.tsx](src/app/layout.tsx).
-- **Themes** — Try all three in the [live gallery](https://react-next-starter.vercel.app/#templates). Their colors, fonts and other shared styles live in [src/app/templates.css](src/app/templates.css).
-- **Components** — Keep reusable UI and its stories in [src/components](src/components). Run `npm run storybook` and open [localhost:6006](http://localhost:6006) to preview them.
-- **Project guidance** — See [AGENTS.md](AGENTS.md), the [sample prompts](docs/prompts.md) and the [bundled frontend skills](docs/skills.md).
+- **Site identity.** Change the title, description and navigation in [src/app/layout.tsx](src/app/layout.tsx). Replace the [icon](src/app/icon.tsx) and [social preview](src/app/opengraph-image.tsx) before publishing.
+- **Themes.** Try all three in the [live gallery](https://react-next-starter.vercel.app/#templates). Their colors, fonts and other shared styles live in [src/app/templates.css](src/app/templates.css).
+- **Components.** Keep reusable UI and its stories in [src/components](src/components). Run `npm run storybook` and open [localhost:6006](http://localhost:6006) to preview them.
+- **Project guidance.** See [AGENTS.md](AGENTS.md), the [sample prompts](docs/prompts.md) and the [bundled frontend skills](docs/skills.md).
 
 ## Checks
 
@@ -35,7 +37,7 @@ To start your own project with a fresh Git history, [use this template](https://
 | `npm run build-storybook` | Static component catalog                                     |
 | `npm run test:e2e`        | Browser and accessibility tests against the production build |
 
-Before your first browser test, run `npx playwright install chromium` and `npm run build`. The test suite starts its own server on port 4173.
+Install Chromium once with `npx playwright install chromium`. After changing the app, run `npm run build && npm run test:e2e` to test the latest code. Playwright starts its own server on port 4173.
 
 ## Deploy
 

@@ -72,13 +72,23 @@ test("returns a real 404 with a way home", async ({ page }) => {
     "Contrast desk.",
   );
 });
-test("opens a sample from the project guide", async ({ page }) => {
+test("links to the template, local setup and example app", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "React Next Starter.",
   );
+  await expect(
+    page.getByRole("link", { name: "Use this template" }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/KASTINpl/react-next-starter/generate",
+  );
   await page.getByRole("link", { name: "Run it locally" }).click();
   await expect(page).toHaveURL(/#setup$/);
+  await expect(
+    page.getByRole("region", { name: "Run it locally" }),
+  ).toContainText("npm run dev");
+  await page.getByRole("link", { name: "Example app" }).click();
   await page.getByRole("link", { name: "Plum & clay" }).click();
   await expect(page).toHaveURL(/\/desk\?/);
   await expect(page.getByLabel("Text color")).toHaveValue("#512942");

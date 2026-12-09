@@ -4,7 +4,7 @@
   gap: clamp(1.5rem, 5vw, 5rem);
 }
 .guideHero {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   padding: clamp(2rem, 6vw, 5rem) 0;
 }
@@ -12,8 +12,7 @@
   line-height: 0.92;
 }
 .guideHero p,
-.guideSection p,
-.ideas li {
+.guideSection p {
   line-height: 1.55;
   max-width: 65ch;
   text-wrap: pretty;
@@ -46,38 +45,6 @@
 .primaryLink:hover {
   background: var(--hover-action, #345140);
 }
-.sampleSheet {
-  border: 1px solid var(--ink);
-  padding: clamp(1rem, 2.5vw, 2rem);
-}
-.sampleSheet p {
-  margin: 0.3rem 0 1.2rem;
-}
-.samples {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-.samples a {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-}
-.swatchType {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: clamp(2.8rem, 5.5vw, 5rem);
-  letter-spacing: -0.05em;
-  min-height: 6rem;
-  display: grid;
-  place-items: center;
-}
-.swatchName {
-  padding: 0.6rem 0;
-  font-size: 0.83rem;
-}
-.samples a:hover .swatchName {
-  text-decoration: underline;
-}
 .guideSection {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   border-top: 1px solid var(--ink);
@@ -91,7 +58,7 @@
 }
 .featureList {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.6rem 2rem;
 }
 .featureList h3 {
@@ -100,23 +67,29 @@
 }
 .featureList a {
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.featureList article {
+  min-width: 0;
+}
+.setup {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+.setup h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 0.4rem;
 }
 .setup pre {
+  margin-block: 1rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: var(--ink);
-  color: var(--paper);
-  padding: 1.25rem;
   line-height: 1.65;
-}
-.setup p + p {
-  margin-top: 0.7rem;
-}
-.ideas ul {
-  padding-inline-start: 1.2rem;
-}
-.ideas li {
-  margin-top: 0.65rem;
 }
 @media (max-width: 46rem) {
   .guideHero,

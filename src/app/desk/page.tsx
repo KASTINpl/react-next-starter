@@ -151,6 +151,11 @@ export default async function Desk({
         )}
       </div>
       {valid && <ContrastReport ratio={contrastRatio(ink, paper)} />}
+      <p>
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">
+          WCAG text contrast reference
+        </a>
+      </p>
     </main>
   );
 }

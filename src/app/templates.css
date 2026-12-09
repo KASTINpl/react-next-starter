@@ -63,21 +63,6 @@
 [data-template] .primaryLink {
   width: fit-content;
 }
-[data-template="apple"] .sampleSheet {
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--soft);
-}
-[data-template="apple"] .swatchType {
-  border-radius: 12px;
-}
-[data-template="apple"] .guideHero {
-  align-items: center;
-}
-[data-template="studio"] .sampleSheet {
-  background: var(--surface);
-  border-color: var(--line);
-}
 [data-template="studio"] .skip:focus {
   color: var(--paper);
 }
