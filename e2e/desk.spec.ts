@@ -114,13 +114,14 @@ test("switches site templates and uses the live controls", async ({ page }) => {
   await drawer.getByRole("link", { name: "Libraries" }).click();
   await expect(drawer).toBeHidden();
   await expect(page).toHaveURL(/#libraries$/);
-  await page
-    .locator("#libraries summary")
-    .filter({ hasText: "Development and testing" })
-    .click();
+  const libraries = page.getByRole("region", { name: "Libraries" });
+  await expect(libraries.getByRole("listitem")).toHaveCount(6);
   await expect(
-    page.getByRole("link", { name: "@typescript/native", exact: true }),
+    libraries.getByRole("link", { name: "TypeScript" }),
   ).toBeVisible();
+  for (const card of await libraries.getByRole("listitem").all()) {
+    await expect(card.getByRole("heading")).toHaveText(/v\d+$/);
+  }
   await page.getByRole("button", { name: /^Studio/ }).click();
   await expect(theme).toHaveAttribute("data-template", "studio");
   await page.goto("/desk");

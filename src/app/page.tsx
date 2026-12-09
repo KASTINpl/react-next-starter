@@ -55,8 +55,8 @@ export default async function ProjectGuide() {
             Starter<span>.</span>
           </h1>
           <p className="guideLead">
-            Build from a working example. Explore the UI templates, inspect the
-            components, or follow a color pair from input to contrast report.
+            Start your next website with React and Next.js. Choose a theme,
+            build your pages and test your components.
           </p>
           <div className="guideActions">
             <Link className="primaryLink" href="#templates">
@@ -86,6 +86,28 @@ export default async function ProjectGuide() {
           </div>
         </section>
       </div>
+      <section className="guideSection" id="setup">
+        <h2>Run it locally</h2>
+        <div className="setup">
+          <p>
+            Install Node.js 26 and npm, then run these commands in a terminal.
+          </p>
+          <pre>
+            <code>{`git clone https://github.com/KASTINpl/react-next-starter.git
+cd react-next-starter
+npm ci
+npm run dev`}</code>
+          </pre>
+          <p>
+            Open <code>http://localhost:3000</code> to see the site. Edit{" "}
+            <code>src/app/page.tsx</code> to change the home page.
+          </p>
+          <p>
+            For the component catalog, run <code>npm run storybook</code> in a
+            second terminal and open <code>http://localhost:6006</code>.
+          </p>
+        </div>
+      </section>
       <TemplateGallery active={await currentTemplate()} />
       <section className="guideSection">
         <h2>What’s inside</h2>
@@ -100,30 +122,6 @@ export default async function ProjectGuide() {
         </div>
       </section>
       <LibraryList />
-      <section className="guideSection" id="setup">
-        <h2>Run it locally</h2>
-        <div className="setup">
-          <p>
-            With Node.js 26 and npm installed, run these commands in a terminal.
-          </p>
-          <pre>
-            <code>{`git clone https://github.com/KASTINpl/react-next-starter.git
-cd react-next-starter
-npm ci
-npm run dev`}</code>
-          </pre>
-          <p>
-            Open <code>http://localhost:3000</code> and choose Contrast desk.
-            Enter a text color and a background color, then select{" "}
-            <strong>Check contrast</strong>. Copy the page URL to share the
-            pair.
-          </p>
-          <p>
-            For the component catalog, run <code>npm run storybook</code> in a
-            second terminal and open <code>http://localhost:6006</code>.
-          </p>
-        </div>
-      </section>
       <section className="guideSection">
         <h2>Where to take it next</h2>
         <div className="ideas">
