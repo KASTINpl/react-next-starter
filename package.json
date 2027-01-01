@@ -20,24 +20,24 @@
     "node": "26.x"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "5.3.1",
-    "@fontsource/instrument-serif": "5.3.1",
-    "next": "16.5.1",
+    "@fontsource-variable/dm-sans": "6.0.1",
+    "@fontsource/instrument-serif": "6.0.0",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.10",
-    "@playwright/test": "1.65.2",
-    "@storybook/nextjs-vite": "11.0.3",
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@storybook/nextjs-vite": "11.1.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@typescript/native": "npm:typescript@7.0.2",
-    "storybook": "11.0.3",
+    "storybook": "11.1.2",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "vite": "8.4.2",
+    "vite": "8.4.6",
     "vitest": "5.1.2"
   },
   "type": "module"
